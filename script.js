@@ -1,84 +1,114 @@
 // Cinematic Intro Sequence
 document.addEventListener('DOMContentLoaded', () => {
     const intro = document.getElementById('cinematic-intro');
-    const introBook = document.getElementById('intro-book');
-    const magicalWand = document.getElementById('magical-wand');
+    const introText = document.getElementById('intro-text');
+    const wizardText = document.getElementById('wizard-text');
+    const tapText = document.getElementById('tap-text');
+    const magicalBook = document.getElementById('magical-book');
     const bookGlow = document.getElementById('book-glow');
-    const waxSeal = document.getElementById('wax-seal-intro');
+    const lightBurst = document.getElementById('light-burst');
     const mainContent = document.querySelector('.main-content');
-    const loadingScreen = document.getElementById('loading-screen');
+    const magicBeginsPage = document.getElementById('magic-begins-page');
 
     // Hide main content initially
     mainContent.style.display = 'none';
-    loadingScreen.style.display = 'none';
+    magicBeginsPage.style.display = 'none';
 
     // Initialize intro particles
     initIntroParticles();
 
     // Start cinematic sequence
     setTimeout(() => {
-        // Step 1: Wand appears and moves to tap the book
-        gsap.set(magicalWand, { x: -200, y: 0, rotation: -15, opacity: 1 });
-
-        gsap.to(magicalWand, {
-            x: 50,
-            y: -20,
-            rotation: 0,
-            duration: 2,
+        // Step 1: Show "A new wizard has entered..."
+        gsap.to(wizardText, {
+            opacity: 1,
+            duration: 1.5,
             ease: 'power2.out',
             onComplete: () => {
-                // Step 2: Wand taps the book (slight shake)
-                gsap.to(introBook, {
-                    x: '+=5',
-                    yoyo: true,
-                    repeat: 3,
-                    duration: 0.1,
-                    ease: 'power2.inOut',
+                // Step 2: Show "Tap to begin your journey"
+                setTimeout(() => {
+                    gsap.to(tapText, {
+                        opacity: 1,
+                        duration: 1,
+                        ease: 'power2.out'
+                    });
+                }, 500);
+            }
+        });
+    }, 1000);
+
+    // Click handler for intro
+    intro.addEventListener('click', () => {
+        // Hide text and show book
+        gsap.to([wizardText, tapText], {
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power2.out',
+            onComplete: () => {
+                // Show magical book
+                gsap.to(magicalBook, {
+                    scale: 1,
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'back.out(1.7)',
                     onComplete: () => {
-                        // Step 3: Wax seal breaks with particles
-                        gsap.to(waxSeal, {
-                            scale: 0,
-                            rotation: 360,
-                            duration: 0.5,
-                            ease: 'back.in(1.7)',
+                        // Add floating animation and glow
+                        gsap.to(magicalBook, {
+                            y: '+=10',
+                            duration: 2,
+                            ease: 'power2.inOut',
+                            yoyo: true,
+                            repeat: -1
+                        });
+                        gsap.to(bookGlow, {
+                            opacity: 1,
+                            duration: 1,
+                            ease: 'power2.out'
+                        });
+                    }
+                });
+            }
+        });
+    });
+
+    // Click handler for book
+    magicalBook.addEventListener('click', (e) => {
+        e.stopPropagation();
+        
+        // Book opening animation
+        gsap.to(magicalBook, {
+            scale: 1.2,
+            duration: 0.5,
+            ease: 'power2.out',
+            onComplete: () => {
+                // Light burst
+                gsap.to(lightBurst, {
+                    width: '200vw',
+                    height: '200vw',
+                    opacity: 1,
+                    duration: 1,
+                    ease: 'power2.out',
+                    onComplete: () => {
+                        // Transition to main content
+                        gsap.to(intro, {
+                            opacity: 0,
+                            duration: 1,
+                            ease: 'power2.out',
                             onComplete: () => {
-                                // Step 4: Book opens with glowing light
-                                gsap.to(bookGlow, {
-                                    opacity: 1,
-                                    scale: 1.2,
-                                    duration: 1,
-                                    ease: 'power2.out'
-                                });
+                                intro.style.display = 'none';
+                                mainContent.style.display = 'block';
 
-                                gsap.to(introBook, {
-                                    rotationY: -90,
-                                    duration: 1.5,
-                                    ease: 'power2.inOut',
-                                    onComplete: () => {
-                                        // Step 5: Transition to main scrollable content
-                                        gsap.to(intro, {
-                                            opacity: 0,
-                                            duration: 1,
-                                            ease: 'power2.out',
-                                            onComplete: () => {
-                                                intro.style.display = 'none';
-                                                mainContent.style.display = 'block';
-
-                                                // Initialize scrollable functionality
-                                                initScrollable();
-                                                initParticles();
-                                                initSound();
-                                            }
-                                        });
-                                    }
-                                });
+                                // Initialize scrollable functionality
+                                initScrollable();
+                                initParticles();
+                                initSound();
                             }
                         });
                     }
                 });
             }
         });
-    }, 1000);
+    });
 });
 
 // Skip intro function
@@ -239,7 +269,7 @@ sections.forEach(section => {
         ease: 'power3.out'
     });
 
-    gsap.from(section.querySelectorAll('.about-content, .projects-grid, .skills-grid, .contact-form'), {
+    gsap.from(section.querySelectorAll('.about-content, .projects-grid, .skills-grid, .owl-post-system'), {
         scrollTrigger: {
             trigger: section,
             start: 'top 80%',
@@ -302,7 +332,9 @@ gsap.from('.skill-progress', {
 
 // Contact form handling
 const contactForm = document.getElementById('contact-form');
-const owlAnimation = document.getElementById('owl-animation');
+const parchmentForm = document.getElementById('parchment-form');
+const owlBird = document.getElementById('owl-bird');
+const carriedLetter = document.getElementById('carried-letter');
 const toast = document.getElementById('toast');
 
 contactForm.addEventListener('submit', (e) => {
@@ -320,19 +352,24 @@ contactForm.addEventListener('submit', (e) => {
         return;
     }
     
-    // Show owl animation
-    owlAnimation.style.display = 'block';
-    gsap.fromTo('#owl-animation', 
-        { x: -100 }, 
-        { x: window.innerWidth + 100, duration: 3, ease: 'power2.inOut', onComplete: () => {
-            owlAnimation.style.display = 'none';
-        }}
-    );
+    // Start parchment folding animation
+    parchmentForm.classList.add('parchment-folding');
     
-    // Show success toast
+    // After folding, release the owl
     setTimeout(() => {
-        showToast('Mischief Managed! Message sent.');
-        contactForm.reset();
+        owlBird.classList.add('owl-flying-away');
+        carriedLetter.classList.add('letter-visible');
+        
+        // Reset after animation
+        setTimeout(() => {
+            parchmentForm.classList.remove('parchment-folding');
+            owlBird.classList.remove('owl-flying-away');
+            carriedLetter.classList.remove('letter-visible');
+            
+            // Show success toast and reset form
+            showToast('Mischief Managed! Message sent.');
+            contactForm.reset();
+        }, 3000);
     }, 1000);
 });
 
@@ -485,7 +522,7 @@ function initScrollAnimations() {
             ease: 'power3.out'
         });
 
-        gsap.from(section.querySelectorAll('.about-content, .projects-grid, .skills-grid, .contact-form'), {
+        gsap.from(section.querySelectorAll('.about-content, .projects-grid, .skills-grid, .owl-post-system'), {
             scrollTrigger: {
                 trigger: section,
                 start: 'top 80%',

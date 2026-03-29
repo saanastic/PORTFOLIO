@@ -12,70 +12,31 @@
 <body>
     <!-- Cinematic Intro Sequence -->
     <div id="cinematic-intro" class="cinematic-intro">
-        <!-- Wooden Table Environment -->
-        <div class="intro-table">
-            <div class="wooden-table-texture"></div>
-            <div class="table-shadow"></div>
-        </div>
-
-        <!-- Flickering Candles -->
-        <div class="intro-candles">
-            <div class="candle candle-left">
-                <div class="candle-flame" id="flame1"></div>
-                <div class="candle-wick"></div>
-                <div class="candle-body"></div>
-            </div>
-            <div class="candle candle-center">
-                <div class="candle-flame" id="flame2"></div>
-                <div class="candle-wick"></div>
-                <div class="candle-body"></div>
-            </div>
-            <div class="candle candle-right">
-                <div class="candle-flame" id="flame3"></div>
-                <div class="candle-wick"></div>
-                <div class="candle-body"></div>
-            </div>
-        </div>
-
-        <!-- Closed Magical Book -->
-        <div class="intro-book" id="intro-book">
-            <div class="book-spine">
-                <div class="spine-title">Saanvi Arora's Spellbook</div>
-                <div class="spine-decoration"></div>
-            </div>
-            <div class="book-cover-front">
-                <div class="cover-emboss-intro">
-                    <h1>Saanvi Arora's</h1>
-                    <h2>Spellbook</h2>
-                    <p>A Wizard of Web Development</p>
-                </div>
-                <div class="wax-seal-intro" id="wax-seal-intro">
-                    <div class="seal-content">
-                        <div class="seal-text">Ministry of Magic</div>
-                        <div class="seal-symbol">🪄</div>
-                    </div>
-                </div>
-            </div>
-            <div class="book-cover-back"></div>
-            <div class="book-pages-closed"></div>
-        </div>
-
-        <!-- Magical Wand -->
-        <div class="magical-wand" id="magical-wand">
-            <div class="wand-handle"></div>
-            <div class="wand-shaft"></div>
-            <div class="wand-tip"></div>
-            <div class="wand-sparkle"></div>
-        </div>
-
-        <!-- Glowing Light Effect -->
-        <div class="book-glow" id="book-glow"></div>
-
-        <!-- Ambient Particles -->
+        <!-- Floating Particles -->
         <canvas id="intro-particles" class="intro-particles"></canvas>
 
+        <!-- Animated Text -->
+        <div class="intro-text" id="intro-text">
+            <div class="wizard-text" id="wizard-text">A new wizard has entered...</div>
+            <div class="tap-text" id="tap-text">Tap to begin your journey</div>
+        </div>
+
+        <!-- Magical Book -->
+        <div class="magical-book" id="magical-book">
+            <div class="book-cover">
+                <div class="book-spine"></div>
+                <div class="book-front"></div>
+                <div class="book-back"></div>
+                <div class="book-pages"></div>
+            </div>
+            <div class="book-glow" id="book-glow"></div>
+        </div>
+
+        <!-- Light Burst -->
+        <div class="light-burst" id="light-burst"></div>
+
         <!-- Skip Intro Button -->
-        <button class="skip-intro" id="skip-intro" onclick="skipIntro()">Skip Intro</button>
+        <button id="skip-intro" class="skip-intro" onclick="skipIntro()">Skip Intro</button>
     </div>
 
     <!-- Loading Animation -->
@@ -87,10 +48,17 @@
             <div class="loading-text">Opening the Spellbook...</div>
         </div>
     </div>
-    <!-- Sound Toggle -->
-    <button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound">
-        🔊
-    </button>
+
+    <!-- Magic Begins Page -->
+    <div id="magic-begins-page" class="magic-begins-page">
+        <div class="magic-text">Here Magic Begins</div>
+        <div class="magic-sparkles">
+            <span>✨</span>
+            <span>🪄</span>
+            <span>✨</span>
+        </div>
+    </div>
+
     <!-- Sound Toggle -->
     <button id="sound-toggle" class="sound-toggle" aria-label="Toggle ambient sound">
         🔊
@@ -130,8 +98,30 @@
 
 <!-- Main Scrollable Content -->
     <div class="main-content">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">🪄 Saanvi's Spellbook</div>
+                <ul class="nav-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <a href="https://www.linkedin.com/in/saanvi-arora2" target="_blank" class="sidebar-link linkedin-link">
+                <span class="sidebar-icon">💼</span>
+                <span class="sidebar-text">LinkedIn</span>
+            </a>
+        </div>
+
         <!-- Hero Section -->
-        <section class="hero-section">
+        <section id="hero" class="hero-section">
             <div class="hero-content">
                 <div class="magical-stamp stamp-approved">
                     <span>APPROVED</span>
@@ -147,7 +137,7 @@
         </section>
 
         <!-- About Section -->
-        <section class="about-section">
+        <section id="about" class="about-section">
             <div class="magical-stamp stamp-confidential">
                 <span>CONFIDENTIAL</span>
             </div>
@@ -155,7 +145,6 @@
             <div class="wizard-profile">
                 <div class="portrait-frame">
                     <div class="portrait-image">
-                        <span class="witch-emoji">🧙‍♀️</span>
                     </div>
                     <div class="frame-glow"></div>
                 </div>
@@ -180,7 +169,7 @@
         </section>
 
         <!-- Skills Section -->
-        <section class="skills-section">
+        <section id="skills" class="skills-section">
             <div class="magical-stamp stamp-top-secret">
                 <span>TOP SECRET</span>
             </div>
@@ -238,7 +227,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section class="projects-section">
+        <section id="projects" class="projects-section">
             <div class="magical-stamp stamp-approved">
                 <span>APPROVED</span>
             </div>
@@ -263,41 +252,49 @@
         </section>
 
         <!-- Contact Section -->
-        <section class="contact-section">
+        <section id="contact" class="contact-section">
             <div class="magical-stamp stamp-confidential">
                 <span>CONFIDENTIAL</span>
             </div>
             <h2 class="section-title">Send Owl</h2>
-            <div class="owl-post-system">
-                <div class="owl-form">
-                    <form id="contact-form">
+            <div class="contact-content">
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
                         <div class="form-group">
                             <label for="sender-name">Your Name:</label>
-                            <input type="text" id="sender-name" name="name" required>
+                            <input type="text" id="sender-name" name="name" placeholder="Harry Potter" required>
                         </div>
                         <div class="form-group">
                             <label for="sender-email">Your Email:</label>
-                            <input type="email" id="sender-email" name="email" required>
+                            <input type="email" id="sender-email" name="email" placeholder="harry@hogwarts.edu" required>
                         </div>
                         <div class="form-group">
                             <label for="message">Message:</label>
-                            <textarea id="message" name="message" rows="4" required></textarea>
+                            <textarea id="message" name="message" placeholder="Write your magical message..." rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="send-owl-btn">
-                            <span class="btn-text">Send Owl</span>
-                            <span class="owl-icon">🦉</span>
+                        <button type="submit" class="send-btn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="magic-sparkle">✨</span>
                         </button>
                     </form>
                 </div>
-                <div class="owl-animation" id="owl-animation">
-                    <div class="owl-flying">🦉</div>
-                    <div class="letter-carried">✉️</div>
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">🪄</div>
+                        <h3>Owl Post</h3>
+                        <p>arorasaanvi777@gmail.com</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📖</div>
+                        <h3>Spellbook</h3>
+                        <p><a href="https://github.com/saanastic" target="_blank">GitHub Repository</a></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">💼</div>
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://www.linkedin.com/in/saanvi-arora2" target="_blank">Professional Network</a></p>
+                    </div>
                 </div>
-            </div>
-            <div class="contact-info">
-                <p>📧 saanvi.arora@email.com</p>
-                <p>🔗 <a href="https://linkedin.com/in/saanviarora">LinkedIn Profile</a></p>
-                <p>💻 <a href="https://github.com/saanviarora">GitHub Repository</a></p>
             </div>
         </section>
     </div>
@@ -313,22 +310,6 @@
     <!-- Fog Transition -->
     <div class="fog-transition" id="fog-transition"></div>
 
-    <script src="script.js"></script>
-</body>
-</html>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2024 Saanvi Arora. Mischief Managed!</p>
-        </div>
-    </footer>
-
-    <!-- Fog Transition Overlay -->
-    <div class="fog-overlay" id="fog-overlay"></div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
